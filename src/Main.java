@@ -33,7 +33,6 @@ public class Main{
 
         return -1;
     }
-
     public static  <T extends Comparable<T>> int simpleSearch(Object[] arr, T x){
         for(int i = 0; i < arr.length; i++){
             if(arr[i] == x){
@@ -45,12 +44,12 @@ public class Main{
     //main
     public void main(String[] args){
         Scanner scanner = new Scanner(System.in);
-        //String str1 = scanner.nextLine();
-        //String str2 = scanner.nextLine();
-        //System.out.println(areAnagrams(str1, str2) ? "YES" : "NO");
+        String str1 = scanner.nextLine();
+        String str2 = scanner.nextLine();
+        System.out.println(areAnagrams(str1, str2) ? "YES" : "NO");
 
-        //findSmallest(scanner);
-        //medianEle(scanner);
+        findSmallest(scanner);
+        medianEle(scanner);
         shippingCap(scanner);
     }
     //task 1
@@ -134,10 +133,10 @@ public class Main{
 
         for (int w : weights) {
             if (currentLoad + w > capacity) {
-                daysNeeded++;
+                daysNeeded++;//start new day
                 currentLoad = 0;
             }
-            currentLoad += w;
+            currentLoad += w;//continue adding load in same day
         }
 
         return daysNeeded <= days;
