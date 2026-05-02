@@ -114,7 +114,6 @@ public class Main{
             if (w > left) left = w;   // track max
             right += w;               // track sum
         }
-
         //binary search
         while (left < right) {
             int mid = left + (right - left) / 2;
